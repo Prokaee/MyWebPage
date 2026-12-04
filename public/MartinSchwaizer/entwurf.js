@@ -20,10 +20,10 @@
         border-radius: 10px; background: #111; color: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.3); }
       .e-hinweis b { color: #ffd84d; }
       .e-leiste { position: fixed; right: 16px; top: 50%; transform: translateY(-50%); z-index: 99999; display: grid; gap: 8px;
-        justify-items: stretch; width: 11.5rem; }
-      .e-btn { padding: 18px 16px; background: ${RED}; color: #fff; font-size: 18px; font-weight: 700;
+        justify-items: stretch; width: 13rem; }
+      [data-entwurf] .e-btn { padding: 22px 16px; background: ${RED}; color: #fff; font-size: 20px; font-weight: 700;
         box-shadow: 0 6px 20px rgba(0,0,0,.35); }
-      .e-senden { padding: 12px 14px; background: #111; color: #fff; font-weight: 600; }
+      [data-entwurf] .e-senden { padding: 12px 14px; background: #111; color: #fff; font-weight: 600; }
       .e-layer { position: fixed; inset: 0; z-index: 99998; cursor: crosshair; background: rgba(0,0,0,.14); }
       .e-layer p { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); margin: 0; padding: 10px 16px;
         border-radius: 10px; background: #111; color: #fff; pointer-events: none; }
@@ -35,7 +35,7 @@
       .e-panel button[type=submit] { background: ${RED}; color: #fff; }
       .e-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 99999; padding: 10px 16px;
         border-radius: 10px; background: #111; color: #fff; }
-      @media (max-width: 40rem) { .e-leiste { top: auto; bottom: 72px; transform: none; width: 9.5rem; } .e-btn { padding: 14px 12px; font-size: 16px; } }
+      @media (max-width: 40rem) { .e-leiste { top: auto; bottom: 72px; transform: none; width: 9.5rem; } [data-entwurf] .e-btn { padding: 14px 12px; font-size: 16px; } }
     </style>
     <p class="e-hinweis"><b>Entwurf.</b> TODO: ALLE TEXTE ÄNDERN. Die Texte sind Platzhalter von Michael.</p>
     <div class="e-leiste">
