@@ -20,10 +20,10 @@
         border-radius: 10px; background: #111; color: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.3); }
       .e-hinweis b { color: #ffd84d; }
       .e-leiste { position: fixed; right: 16px; top: 50%; transform: translateY(-50%); z-index: 99999; display: grid; gap: 8px;
-        justify-items: stretch; width: 13rem; }
-      [data-entwurf] .e-btn { padding: 22px 16px; background: ${RED}; color: #fff; font-size: 20px; font-weight: 700;
+        justify-items: stretch; width: 17rem; }
+      [data-entwurf] .e-btn { padding: 30px 20px; background: ${RED}; color: #fff; font-size: 28px; font-weight: 800; line-height: 1.15; border: 4px solid #fff; border-radius: 18px;
         box-shadow: 0 6px 20px rgba(0,0,0,.35); }
-      [data-entwurf] .e-senden { padding: 12px 14px; background: #111; color: #fff; font-weight: 600; }
+      [data-entwurf] .e-senden { padding: 18px 16px; background: #111; color: #fff; font-size: 19px; font-weight: 700; border: 3px solid ${RED}; border-radius: 14px; }
       .e-layer { position: fixed; inset: 0; z-index: 99998; cursor: crosshair; background: rgba(0,0,0,.14); }
       .e-layer p { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); margin: 0; padding: 10px 16px;
         border-radius: 10px; background: #111; color: #fff; pointer-events: none; }
@@ -35,11 +35,11 @@
       .e-panel button[type=submit] { background: ${RED}; color: #fff; }
       .e-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 99999; padding: 10px 16px;
         border-radius: 10px; background: #111; color: #fff; }
-      @media (max-width: 40rem) { .e-leiste { top: auto; bottom: 72px; transform: none; width: 9.5rem; } [data-entwurf] .e-btn { padding: 14px 12px; font-size: 16px; } }
+      @media (max-width: 40rem) { .e-leiste { top: auto; bottom: 84px; transform: none; width: 12rem; } [data-entwurf] .e-btn { padding: 18px 14px; font-size: 20px; } }
     </style>
     <p class="e-hinweis"><b>Entwurf.</b> TODO: ALLE TEXTE ÄNDERN. Die Texte sind Platzhalter von Michael.</p>
     <div class="e-leiste">
-      <button class="e-btn" type="button">✎ Hier anmerken</button>
+      <button class="e-btn" type="button">✎ Hier klicken und anmerken</button>
       <button class="e-senden" type="button" hidden></button>
     </div>
     <div class="e-layer" hidden><p>Stelle anklicken oder mit der Maus einen Rahmen ziehen. Esc bricht ab.</p><div class="e-rect" hidden></div></div>
