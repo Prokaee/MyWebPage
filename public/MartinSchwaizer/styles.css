@@ -1,0 +1,1361 @@
+/* Hallmark · shape: one-person firm page (name and face lead, then proof, services, start, contact) · genre: editorial · theme: custom (direction 1 chosen by the client, then moved to blue at his request: the field is the blue of the advisor's jacket) · job: hire · idea: "you hire Martin himself, so his name and his face carry the page; the form stays strict and his easy manner shows in the voice and in how the type moves" · vibe: "calm, exact, one person, at ease"
+ * paper: oklch(98.4% 0.005 100) · accent: oklch(46% 0.11 255) · display: Albert Sans · body: Albert Sans · hero: the surname at poster size with the cut-out portrait standing in front of its last letter, claim and booking beneath, a ruled row of four facts at the foot · nav: fixed bar, the logo (the Nordkette ridge over the surname) docks into it on scroll, three anchors, the phone and one quiet action · footer: one quiet row inside the closing field · imagery: photographs (the client's portrait cut out, the client's office, one CC0 view of Innsbruck) · signature: the name behind the man, docking into the bar
+ * axes: light/grotesk-sans/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R3 V4 · weakest: R, the client asked for several scroll pieces and for motion with some wit; each section keeps one idea and all share one scrub language */
+/* Hallmark · answered F8 · the client asked for several scroll animations; every section keeps exactly one, all scrubbed linearly, all with a finished static layout underneath */
+/* Hallmark · dismissed 58 · the flagged window joins the hero's row of four facts with the three-word chapter in its static fallback, 82 words; with motion on the chapter pins and shows one sentence at a time */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* ---------- Grundlagen ---------- */
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  line-height: 1.55;
+}
+h1,
+h2,
+h3 {
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.05;
+}
+h2 {
+  font-size: var(--text-section);
+  max-width: 18ch;
+}
+h3 {
+  font-size: var(--text-title);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.45;
+  color: var(--color-ink-2);
+  max-width: 34ch;
+}
+.icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.skip {
+  position: absolute;
+  left: var(--space-md);
+  top: calc(-1 * var(--space-3xl));
+  z-index: var(--z-toast);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.skip:focus-visible {
+  top: var(--space-md);
+}
+
+/* Knoepfe: ein Rezept. Die Farben kommen aus drei Werten, damit die gruene Flaeche sie nur umstellt. */
+.btn {
+  --btn-bg: var(--color-accent);
+  --btn-ink: var(--color-accent-ink);
+  --btn-edge: var(--color-accent);
+  --btn-bg-hover: var(--color-field);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 52px;
+  padding: 0 var(--space-lg);
+  border: 1px solid var(--btn-edge);
+  border-radius: var(--radius-input);
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font: 600 var(--text-md) / 1 var(--font-body);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+.btn:hover {
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-bg-hover);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn--quiet {
+  --btn-bg: transparent;
+  --btn-ink: var(--color-ink);
+  --btn-edge: var(--color-ink);
+  --btn-bg-hover: var(--color-paper-3);
+}
+.btn--quiet:hover {
+  border-color: var(--btn-edge);
+}
+.btn--small {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+}
+.tel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-decoration-color: var(--color-rule);
+  transition: text-decoration-color var(--dur-short) var(--ease-out);
+}
+.tel:hover {
+  text-decoration-color: var(--color-accent);
+}
+/* Das Telefon klingelt kurz, wenn man drueberfaehrt oder es mit der Tastatur erreicht. */
+.tel:hover .icon,
+.tel:focus-visible .icon,
+.nav-tel:hover .icon,
+.nav-tel:focus-visible .icon {
+  animation: klingeln 520ms var(--ease-in-out);
+}
+@keyframes klingeln {
+  20% {
+    transform: rotate(-14deg);
+  }
+  40% {
+    transform: rotate(11deg);
+  }
+  60% {
+    transform: rotate(-7deg);
+  }
+  80% {
+    transform: rotate(4deg);
+  }
+}
+
+/* ---------- Leiste ---------- */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-sticky-nav);
+  background: var(--color-paper);
+}
+/* Die Linie unter der Leiste: eigenes Element, damit sie beim Andocken einblenden kann. */
+.nav::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--rule-hair);
+  background: var(--color-rule);
+}
+.nav-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  height: var(--nav-h);
+}
+/* Das Logo in der Leiste und gross im Einstieg: Kammlinie der Nordkette ueber dem Namen, dieselben Masse in em,
+   damit beide deckungsgleich sind. Die Oberkante ist fest (--brand-top), darauf rechnet das Andocken. */
+.brand,
+.lockup {
+  display: block;
+  margin-left: -0.034em; /* das Fleisch links am S: so steht die Schrift selbst auf der Kante */
+  line-height: 0.9;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+/* Die Kammlinie: so breit wie die Tinte des Namens, 0,095 em ueber den Grossbuchstaben (wie in den Logo-Dateien). */
+.kamm {
+  display: block;
+  width: 4.374em;
+  height: 0.558em;
+  margin: 0 0 -0.04em 0.037em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 5.8; /* in der Leiste rund 1,4 px */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lockup .kamm {
+  stroke-width: 2.6; /* gross im Einstieg rund 6 px */
+}
+.brand {
+  --brand-top: calc((var(--nav-h) - var(--brand-size) * 1.418) / 2 - 3px);
+  align-self: flex-start;
+  margin-top: var(--brand-top);
+  font-size: var(--brand-size);
+  text-decoration: none;
+  transform-origin: 0 0;
+}
+.brand-sub {
+  margin-right: auto;
+  margin-left: calc(-1 * var(--space-sm));
+  color: var(--color-ink-2);
+}
+.nav-links {
+  display: flex;
+  gap: var(--space-lg);
+}
+.nav-links a,
+.nav-tel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-short) var(--ease-out);
+}
+.nav-links a:hover,
+.nav-tel:hover {
+  color: var(--color-accent);
+}
+.nav-tel {
+  gap: var(--space-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Einstieg ---------- */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: var(--hero-h);
+  padding-top: var(--lockup-top);
+}
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.lockup {
+  margin-block: 0;
+  font-size: var(--name-size);
+}
+.intro {
+  align-self: center;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-md);
+  padding-block: var(--space-md);
+}
+.hero h1 {
+  max-width: none;
+  margin-left: -0.05em;
+  font-size: clamp(2.25rem, calc(var(--stage) * 0.044), 3.625rem);
+  line-height: 1.05;
+}
+.hero .lead {
+  max-width: 38ch;
+}
+.intro .tel {
+  display: none; /* am Schirm steht die Nummer in der Leiste; am Handy steht sie hier */
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+  margin-top: var(--space-xs);
+}
+/* Das freigestellte Portraet steht auf der Linie der Fakten und reicht bis knapp unter die Oberkante des
+   grossen Namens, wie hoch der Einstieg auch wird. Seine linke Kante haengt am Ende des Namens (4.39em ist
+   die Breite von "Schwaizer") und rueckt um 36 % der eigenen Breite zurueck: so steckt die Spitze des r
+   hinter den Haaren, bei jeder Fenstergroesse. */
+.portrait {
+  position: absolute;
+  z-index: var(--z-base);
+  top: var(--space-xl);
+  bottom: 0;
+  left: calc(var(--gutter) + var(--name-size) * 4.39);
+  aspect-ratio: 981 / 1136;
+  margin: 0;
+  translate: -36% 0;
+  pointer-events: none;
+}
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: var(--facts-h);
+  margin: 0;
+  border-top: var(--rule-hair) solid var(--color-ink);
+}
+.facts > div {
+  padding: var(--space-lg) var(--space-lg) var(--space-lg);
+  border-left: var(--rule-hair) solid var(--color-rule);
+}
+.facts > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.facts > div:last-child {
+  padding-right: 0;
+}
+.facts dt {
+  font-weight: 600;
+}
+.facts dd {
+  margin: 0;
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+/* Der Auftritt beim Laden, uebernommen von der Smart-Accounting-Seite: erst das Zeichen (hier zieht sich die
+   Kammlinie), dann schiebt sich der Name daraus hervor, dann kommt der Satz Zeile fuer Zeile. Martin tritt
+   dabei ins Bild, Text und Knopf folgen. */
+.hero h1 span {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kamm {
+    animation: kamm-draw 1100ms var(--ease-out) 250ms backwards;
+  }
+  .brand-name {
+    display: inline-block;
+    animation: name-in 900ms var(--ease-out) 650ms backwards;
+  }
+  .hero h1 span {
+    animation: word-in 900ms var(--ease-out) backwards;
+    animation-delay: calc(1150ms + var(--i) * 120ms);
+  }
+  .portrait img {
+    animation: rise 900ms var(--ease-out) 450ms backwards;
+  }
+  .intro > :not(h1) {
+    animation: rise-small 700ms var(--ease-out) backwards;
+    animation-delay: calc(1550ms + var(--i, 0) * 90ms);
+  }
+}
+@keyframes kamm-draw {
+  from {
+    clip-path: inset(-60% 100% -60% -2%);
+  }
+  to {
+    clip-path: inset(-60% -2% -60% -2%);
+  }
+}
+@keyframes name-in {
+  from {
+    opacity: 0;
+    translate: -0.35em;
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% -5% -20% 0);
+  }
+}
+@keyframes word-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5em;
+    filter: blur(8px);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes rise-small {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Ohne Scroll-Animation steht der grosse Name fest im Einstieg; die Leiste zeigt ihn erst danach. */
+.js.name-in-view .brand,
+.js.name-in-view .brand-sub {
+  opacity: 0;
+  visibility: hidden;
+}
+.brand,
+.brand-sub {
+  transition:
+    opacity var(--dur-short) var(--ease-out),
+    visibility var(--dur-short);
+}
+
+/* Wo der Browser es kann: der Name der Leiste startet gross im Einstieg und dockt beim Scrollen oben an.
+   Martin steht dabei vor dem Namen, bis der sich hinter seinem Kopf hervorgezogen hat. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
+    .hero .lockup {
+      visibility: hidden;
+    }
+    .js.name-in-view .brand,
+    .js.name-in-view .brand-sub {
+      opacity: 1;
+      visibility: visible;
+    }
+    /* backwards, nicht both: angedockt endet die Animation, und der Browser zeichnet die Schrift wieder
+       scharf in ihrer echten Groesse. */
+    .brand {
+      transition: none;
+      animation: brand-dock linear backwards;
+      animation-timeline: scroll(root);
+      animation-range: 0px var(--dock);
+    }
+    .brand .kamm path {
+      animation: kamm-dock linear backwards;
+      animation-timeline: scroll(root);
+      animation-range: 0px var(--dock);
+    }
+    .brand-sub {
+      transition: none;
+      animation: fade-in linear both;
+      animation-timeline: scroll(root);
+      animation-range: var(--dock) calc(var(--dock) + 60px);
+    }
+    .nav::after {
+      animation: fade-in linear both;
+      animation-timeline: scroll(root);
+      animation-range: calc(var(--dock) * 0.8) var(--dock);
+    }
+    .portrait {
+      animation: figure-behind step-end both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 36px;
+    }
+  }
+}
+/* tan(atan2()) macht aus zwei Laengen ihr Verhaeltnis. */
+@keyframes brand-dock {
+  from {
+    translate: calc((var(--brand-size) - var(--name-size)) * 0.034) calc(var(--lockup-top) - var(--brand-top));
+    scale: tan(atan2(var(--name-size), var(--brand-size)));
+  }
+}
+@keyframes kamm-dock {
+  from {
+    stroke-width: 2.6;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes figure-behind {
+  from {
+    z-index: var(--z-over-nav);
+  }
+  to {
+    z-index: var(--z-base);
+  }
+}
+
+/* ---------- Bausteine der Abschnitte ---------- */
+
+/* Die gruene Flaeche: Text, Fokus und Knopf stellen sich um. */
+.field {
+  --color-focus: var(--color-focus-field);
+  background: var(--color-field);
+  color: var(--color-field-ink);
+}
+.field .lead {
+  color: var(--color-field-muted);
+}
+.field .btn {
+  --btn-bg: var(--color-field-ink);
+  --btn-ink: var(--color-field);
+  --btn-edge: var(--color-field-ink);
+  --btn-bg-hover: var(--color-accent-soft);
+}
+/* Eine Angabe, die Martin noch bestaetigen muss: als Luecke gezeichnet, nicht als Tatsache. */
+.fill {
+  padding: 0 0.3em;
+  border: 1px dashed color-mix(in oklch, currentColor 55%, transparent);
+  border-radius: 4px;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+.field .fill {
+  color: var(--color-field-muted);
+}
+.photo {
+  margin: 0;
+  border-radius: var(--radius-card);
+}
+.photo > img {
+  border-radius: inherit;
+  outline: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
+  outline-offset: -1px;
+}
+figure {
+  margin: 0;
+}
+figcaption {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
+/* ---------- Schnell, organisiert, persoenlich ---------- */
+
+.werte {
+  --wert-size: var(--text-display);
+  padding-block: var(--section-gap-s);
+}
+.werte-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-2xl) var(--gap-columns);
+  align-items: center;
+}
+.werte-words {
+  display: grid;
+  gap: var(--space-xl);
+}
+.wert h2 {
+  max-width: none;
+  font-size: var(--wert-size);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+/* Jedes Wort spielt seine Bedeutung: "Schnell." zischt herein, "Organisiert." rueckt sich gerade,
+   "Persoenlich." bekommt einen Strich wie von Hand. Ohne Bewegung stehen alle drei ruhig da. */
+.wort {
+  position: relative;
+  display: inline-block;
+}
+.wort .l {
+  display: inline-block;
+}
+.strich {
+  position: absolute;
+  inset: auto 0 -0.1em 0.02em;
+  width: 96%;
+  height: 0.14em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-accent-soft);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.js .werte:not(.is-seen) .wert--schnell .wort {
+  opacity: 0;
+}
+.werte.is-seen .wert--schnell .wort {
+  animation: flitzen 460ms var(--ease-out) both;
+}
+@keyframes flitzen {
+  from {
+    opacity: 0;
+    transform: translateX(-45%) skewX(-16deg);
+  }
+}
+.wert p {
+  max-width: 45ch;
+  margin-top: var(--space-sm);
+  font-size: var(--text-lead);
+  line-height: 1.45;
+  color: var(--color-field-muted);
+}
+.werte-figure .photo {
+  aspect-ratio: 1070 / 1030;
+}
+.werte-figure .photo > img {
+  filter: saturate(0.82);
+}
+.werte-figure figcaption {
+  display: grid;
+  gap: var(--space-3xs);
+  margin-top: var(--space-md);
+  color: var(--color-field-muted);
+}
+.werte-figure figcaption strong {
+  color: var(--color-field-ink);
+  font-weight: 600;
+}
+
+/* ---------- Leistungen ---------- */
+
+.leistungen {
+  padding-block: var(--section-gap) var(--section-gap-s);
+}
+.leistungen-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--space-2xl) var(--gap-columns);
+  align-items: start;
+}
+.head-block {
+  position: sticky;
+  top: calc(var(--nav-h) + var(--space-xl));
+  display: grid;
+  gap: var(--space-lg);
+}
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+  gap: var(--space-xs) var(--gap-columns);
+  align-items: baseline;
+  padding-block: var(--space-xl);
+}
+/* Die Linie ist ein eigenes Element, damit sie sich beim Scrollen von links ziehen kann. */
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--rule-hair);
+  background: var(--color-rule);
+  transform-origin: left;
+}
+.row:first-child::before {
+  background: var(--color-ink);
+}
+.row h3 {
+  font-size: clamp(1.375rem, 1vw + 1rem, 2rem);
+}
+.row p {
+  max-width: 46ch;
+  color: var(--color-ink-2);
+}
+
+/* ---------- KI und Smart Accounting ---------- */
+
+.ki {
+  padding-block: var(--section-gap-s);
+  background: var(--color-paper-2);
+}
+.ki-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-2xl);
+  align-items: center;
+}
+.ki-copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-lg);
+}
+.ki-copy > p {
+  max-width: 45ch;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: var(--color-ink-2);
+}
+.partner {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-md);
+}
+.partner p {
+  font-size: var(--text-title);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+/* Das Zeichen von Smart Accounting: zwei Haelften, als Ball beisammen, als S versetzt. */
+.mark {
+  flex: none;
+  width: clamp(10rem, calc(var(--stage) * 0.24), 19.5rem);
+  height: auto;
+  overflow: visible;
+}
+.mark g {
+  transform-origin: 256px 256px;
+  transform: rotate(30deg);
+}
+.mark .soll {
+  fill: var(--color-partner);
+  stroke: var(--color-partner);
+}
+.mark .haben {
+  fill: var(--color-ink);
+  stroke: var(--color-ink);
+}
+
+/* ---------- Innsbruck ---------- */
+
+.ort-figure {
+  position: relative;
+  display: grid;
+  min-height: min(84dvh, 50rem);
+}
+.ort-photo {
+  position: absolute;
+  inset: 0;
+}
+/* Der Schleier liegt nur links unter der Schrift. */
+.ort-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(var(--color-scrim-3), var(--color-scrim-3)),
+    linear-gradient(90deg, var(--color-scrim-2), var(--color-scrim-1) 55%, var(--color-scrim-0));
+}
+.ort-text {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-xl);
+  min-height: inherit;
+  padding-block: var(--space-3xl) var(--space-lg);
+  color: var(--color-field-ink);
+}
+.statement {
+  max-width: none;
+  font-size: var(--text-display);
+  line-height: 1.06;
+}
+.statement span {
+  display: inline-block;
+}
+.ort-text figcaption {
+  color: var(--color-field-ink);
+}
+
+/* ---------- Ablauf ---------- */
+
+.ablauf {
+  padding-block: var(--section-gap) var(--section-gap-l);
+}
+.head-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-lg) var(--gap-columns);
+  align-items: last baseline;
+  margin-bottom: var(--space-2xl);
+}
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl) var(--gap-columns);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: schritt;
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+/* Die gruene Linie zieht sich beim Scrollen ueber die drei Schritte. */
+.steps::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: var(--color-accent);
+  transform-origin: left;
+}
+.steps li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-sm);
+  padding-top: var(--space-lg);
+  counter-increment: schritt;
+}
+.steps li::before {
+  content: counter(schritt);
+  margin-bottom: var(--space-md);
+  font: 800 clamp(4.5rem, calc(var(--stage) * 0.1), 8.5rem) / 0.86 var(--font-display);
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+}
+.steps p {
+  max-width: 45ch;
+  color: var(--color-ink-2);
+}
+
+/* ---------- Fragen ---------- */
+
+.fragen {
+  padding-block: var(--section-gap) var(--section-gap-l);
+}
+.fragen-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-2xl) var(--gap-columns);
+}
+.fragen h2 {
+  grid-column: 1 / span 8;
+}
+.faq {
+  grid-column: 3 / -1;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.faq details {
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+.faq details:first-child {
+  border-top-color: var(--color-ink);
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  min-height: 88px;
+  padding-block: var(--space-md);
+  font-size: var(--text-title);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  list-style: none;
+  cursor: pointer;
+  transition: color var(--dur-short) var(--ease-out);
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary:hover {
+  color: var(--color-accent);
+}
+.faq summary .icon {
+  transition: transform var(--dur-short) var(--ease-in-out);
+}
+.faq details[open] summary .icon {
+  transform: rotate(45deg);
+}
+.answer {
+  padding-bottom: var(--space-xl);
+  color: var(--color-ink-2);
+}
+.faq details:not([open]) .answer {
+  display: none; /* zugeklappt ist die Antwort wirklich weg, nicht nur verdeckt */
+}
+.faq details[open] .answer {
+  animation: answer-in var(--dur-long) var(--ease-out);
+}
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* ---------- Kontakt und Fuss ---------- */
+
+.kontakt {
+  padding-block: var(--section-gap-s);
+}
+.kontakt .head-row {
+  margin-bottom: var(--space-xl);
+}
+/* Die Nummer in der Groesse des Namens ganz oben: die Seite beginnt mit dem Namen und endet mit dem Anruf. */
+.big-tel {
+  display: block;
+  margin-left: -0.03em;
+  font: 800 clamp(2.75rem, calc(var(--stage) / 6.45), 13rem) / 0.95 var(--font-display);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color var(--dur-short) var(--ease-out);
+}
+.big-tel span {
+  display: inline-block;
+}
+.big-tel:hover {
+  color: var(--color-accent-soft);
+}
+.kontakt-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-xl) var(--space-2xl);
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-field-rule);
+}
+.kontakt-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg) var(--space-3xl);
+  margin: 0;
+}
+.kontakt-list dt {
+  font-size: var(--text-sm);
+  color: var(--color-field-muted);
+}
+.kontakt-list dd {
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 1.4;
+}
+.foot {
+  padding-block: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-field-rule);
+  font-size: var(--text-sm);
+  color: var(--color-field-muted);
+}
+.foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-xl);
+}
+.foot p {
+  max-width: none;
+}
+
+/* ---------- Bewegung beim Scrollen ----------
+   Alles hier ist Zugabe: ohne diese Regeln steht die Seite fertig da. Jeder Abschnitt hat genau eine Bewegung,
+   alle haengen linear am Scrollen. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
+    /* Leistungen: die Linie zieht sich, die Zeile kommt nach. */
+    .row::before {
+      animation: draw-x linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    .row > * {
+      animation: row-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+    /* Smart Accounting: der Ball dreht sich zum S auf. */
+    .partner {
+      view-timeline: --partner block;
+    }
+    .mark g {
+      animation: mark-turn linear both;
+      animation-timeline: --partner;
+      animation-range: entry 0% cover 38%;
+    }
+    .mark .soll {
+      animation: mark-soll linear both;
+      animation-timeline: --partner;
+      animation-range: cover 20% cover 40%;
+    }
+    .mark .haben {
+      animation: mark-haben linear both;
+      animation-timeline: --partner;
+      animation-range: cover 20% cover 40%;
+    }
+    /* Innsbruck: das Foto oeffnet sich auf die volle Breite, dann leuchtet der Satz Wort fuer Wort auf. */
+    .ort {
+      view-timeline: --ort block;
+    }
+    .ort-photo {
+      animation: photo-open linear both;
+      animation-timeline: --ort;
+      animation-range: entry 0% cover 30%;
+    }
+    .ort-photo > img {
+      animation: photo-settle linear both;
+      animation-timeline: --ort;
+      animation-range: entry 0% cover 55%;
+    }
+    .ort-text figcaption {
+      animation: fade-in linear both;
+      animation-timeline: --ort;
+      animation-range: cover 28% cover 36%;
+    }
+    .statement span {
+      animation: word-on linear both;
+      animation-timeline: --ort;
+      animation-range: cover calc(30% + var(--i) * 4%) cover calc(38% + var(--i) * 4%);
+    }
+    /* Ablauf: die gruene Linie laeuft durch, die Ziffern gehen der Reihe nach an. */
+    .steps {
+      view-timeline: --steps block;
+    }
+    .steps::before {
+      animation: draw-x linear both;
+      animation-timeline: --steps;
+      animation-range: entry 30% cover 52%;
+    }
+    .steps li::before {
+      animation: step-on linear both;
+      animation-timeline: --steps;
+      animation-range: cover calc(16% + var(--i) * 12%) cover calc(26% + var(--i) * 12%);
+    }
+    /* Kontakt: die Nummer baut sich Gruppe fuer Gruppe auf. */
+    .kontakt {
+      view-timeline: --kontakt block;
+    }
+    .big-tel span {
+      animation: group-up linear both;
+      animation-timeline: --kontakt;
+      animation-range: entry calc(18% + var(--i) * 9%) entry calc(46% + var(--i) * 9%);
+    }
+  }
+
+  /* Die Strecke mit den drei Worten: der Abschnitt bleibt stehen, die Worte wechseln. Nur wo Platz ist. */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 60rem) {
+    .werte {
+      --wert-size: min(calc(var(--stage) * 0.092), 15dvh);
+      min-height: 330dvh;
+      padding-block: 0;
+      view-timeline: --werte block;
+    }
+    .werte-pin {
+      position: sticky;
+      top: 0;
+      display: grid;
+      align-items: center;
+      height: 100dvh;
+      padding-top: var(--nav-h);
+    }
+    .werte-words {
+      gap: 0;
+    }
+    .wert {
+      display: contents;
+    }
+    .wert h2 {
+      animation: linear both;
+      animation-timeline: --werte;
+      animation-range: contain 0% contain 100%;
+    }
+    .wert p {
+      grid-area: 4 / 1;
+      align-self: start;
+      margin-top: var(--space-xl);
+      animation: linear both;
+      animation-timeline: --werte;
+      animation-range: contain 0% contain 100%;
+    }
+    .wert:nth-child(1) h2 {
+      animation-name: wort-1;
+    }
+    .wert:nth-child(2) h2 {
+      animation-name: wort-2;
+    }
+    .wert:nth-child(3) h2 {
+      animation-name: wort-3;
+    }
+    .wert--organisiert .l {
+      animation: ordnen linear both;
+      animation-timeline: --werte;
+      animation-range: contain 22% contain 35%;
+    }
+    .strich {
+      animation: ziehen linear both;
+      animation-timeline: --werte;
+      animation-range: contain 63% contain 74%;
+    }
+    .wert:nth-child(1) p {
+      animation-name: satz-1;
+    }
+    .wert:nth-child(2) p {
+      animation-name: satz-2;
+    }
+    .wert:nth-child(3) p {
+      animation-name: satz-3;
+    }
+    .werte-figure .photo > img {
+      animation: photo-drift linear both;
+      animation-timeline: --werte;
+      animation-range: contain 0% contain 100%;
+    }
+    .werte-figure {
+      width: min(100%, calc((100dvh - var(--nav-h) - 11rem) * 1.039));
+      justify-self: end;
+      animation: figure-in linear both;
+      animation-timeline: --werte;
+      animation-range: entry 25% contain 0%;
+    }
+  }
+}
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes row-in {
+  from {
+    opacity: 0.15;
+    transform: translateY(18px);
+  }
+}
+@keyframes mark-turn {
+  from {
+    transform: rotate(-150deg);
+  }
+}
+@keyframes mark-soll {
+  from {
+    transform: translate(11px, 74px);
+  }
+}
+@keyframes mark-haben {
+  from {
+    transform: translate(-11px, -74px);
+  }
+}
+@keyframes photo-open {
+  from {
+    clip-path: inset(14% 9% 14% 9% round 28px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0px);
+  }
+}
+@keyframes photo-settle {
+  from {
+    transform: scale(1.14);
+  }
+}
+@keyframes word-on {
+  from {
+    opacity: 0.32;
+  }
+}
+@keyframes step-on {
+  from {
+    opacity: 0.22;
+    transform: translateY(10px);
+  }
+}
+@keyframes group-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+/* Das aktive Wort steht voll da und rueckt ein Stueck ein, die anderen treten zurueck. */
+@keyframes wort-1 {
+  0%,
+  27% {
+    opacity: 1;
+    transform: translateX(0.16em);
+  }
+  35%,
+  100% {
+    opacity: 0.45;
+    transform: none;
+  }
+}
+@keyframes wort-2 {
+  0%,
+  27% {
+    opacity: 0.45;
+    transform: none;
+  }
+  35%,
+  61% {
+    opacity: 1;
+    transform: translateX(0.16em);
+  }
+  69%,
+  100% {
+    opacity: 0.45;
+    transform: none;
+  }
+}
+@keyframes wort-3 {
+  0%,
+  61% {
+    opacity: 0.45;
+    transform: none;
+  }
+  69%,
+  100% {
+    opacity: 1;
+    transform: translateX(0.16em);
+  }
+}
+@keyframes satz-1 {
+  0%,
+  26% {
+    opacity: 1;
+    transform: none;
+  }
+  32%,
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@keyframes satz-2 {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  36%,
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  66%,
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@keyframes satz-3 {
+  0%,
+  64% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  70%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ordnen {
+  from {
+    transform: translateY(var(--y)) rotate(var(--r));
+  }
+}
+@keyframes ziehen {
+  from {
+    clip-path: inset(-100% 100% -100% 0);
+  }
+  to {
+    clip-path: inset(-100% 0 -100% 0);
+  }
+}
+@keyframes photo-drift {
+  to {
+    transform: scale(1.1);
+  }
+}
+@keyframes figure-in {
+  from {
+    opacity: 0.2;
+    transform: translateY(48px);
+  }
+}
+
+/* ---------- Schmale Fenster ---------- */
+
+@media (max-width: 60rem) {
+  .nav-links,
+  .brand-sub {
+    display: none;
+  }
+  .brand {
+    margin-right: auto;
+  }
+  .hero {
+    display: block;
+    min-height: 0;
+  }
+  .stage {
+    display: flex;
+    flex-direction: column;
+  }
+  .intro {
+    order: 3;
+    align-self: stretch;
+    padding-block: var(--space-xl);
+  }
+  /* Martin steht gleich unter dem Namen und ragt mit dem Kopf ein Stueck hinein. */
+  .portrait {
+    position: relative;
+    inset: auto;
+    order: 2;
+    align-self: center;
+    width: min(84%, 24rem);
+    translate: none;
+    margin-top: calc(var(--name-size) * -0.16);
+    border-bottom: var(--rule-hair) solid var(--color-ink);
+  }
+  .facts {
+    border-top: 0;
+  }
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .facts > div {
+    padding: var(--space-md) var(--space-md) var(--space-md);
+  }
+  .facts > div:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .facts > div:nth-child(n + 3) {
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+}
+@media (max-width: 40rem) {
+  .nav-tel {
+    display: none;
+  }
+  .intro .tel {
+    display: inline-flex;
+  }
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .facts > div {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .facts > div + div {
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+}
+
+/* Schmale Fenster, die Abschnitte: alles steht untereinander. */
+@media (max-width: 60rem) {
+  .werte-grid,
+  .leistungen-grid,
+  .ki-grid,
+  .head-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .head-block {
+    position: static;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--space-lg);
+  }
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fragen h2,
+  .faq {
+    grid-column: 1 / -1;
+  }
+  .ort-figure {
+    min-height: 28rem;
+  }
+  /* Schmal laeuft der Satz ueber die ganze Breite: der Schleier liegt dann gleichmaessig. */
+  .ort-photo::after {
+    background: linear-gradient(var(--color-scrim-1), var(--color-scrim-1));
+  }
+}
+@media (max-width: 40rem) {
+  .faq summary {
+    min-height: 72px;
+  }
+}

@@ -1,0 +1,284 @@
+@import url("../tokens.css");
+@import url("../base.css");
+
+/* Blatt mit den Logovorschlaegen: gehoert nicht zur Seite, nur zum Ansehen und Auswaehlen. */
+:root {
+  --logo-blue-on-field: oklch(74% 0.1 250);
+}
+body {
+  padding-block: var(--space-3xl);
+}
+.head {
+  display: grid;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
+}
+h1 {
+  font-size: var(--text-section);
+  font-weight: 600;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.05;
+}
+.lead {
+  max-width: 60ch;
+  font-size: var(--text-lead);
+  color: var(--color-ink-2);
+}
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xl) var(--gap-columns);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  display: grid;
+  gap: var(--space-xs);
+}
+.card h2 {
+  margin-top: var(--space-sm);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.card .num {
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+.card p {
+  color: var(--color-ink-2);
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-xs);
+}
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  padding: var(--space-lg);
+  border-radius: var(--radius-card);
+  background: var(--logo-bg);
+  font-size: 54px;
+}
+.row .stage {
+  min-height: 132px;
+  font-size: 30px;
+}
+.stage.small {
+  font-size: 19px;
+}
+.light {
+  --logo-bg: var(--color-paper-2);
+  --logo-ink: var(--color-ink);
+  --logo-muted: var(--color-muted);
+  --logo-accent: var(--color-accent);
+  --logo-tile: var(--color-field);
+  --logo-tile-ink: var(--color-field-ink);
+}
+.dark {
+  --logo-bg: var(--color-field);
+  --logo-ink: var(--color-field-ink);
+  --logo-muted: var(--color-field-muted);
+  --logo-accent: var(--logo-blue-on-field);
+  --logo-tile: var(--color-field-ink);
+  --logo-tile-ink: var(--color-field);
+}
+
+/* Die Logos selbst: alles in em, damit jedes in jeder Groesse gleich aussieht. */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34em;
+  font-family: var(--font-display);
+  line-height: 1;
+  color: var(--logo-ink);
+  white-space: nowrap;
+}
+.logo.col {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.16em;
+}
+.stack {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.12em;
+}
+.wm {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.sub {
+  font-size: 0.34em;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--logo-muted);
+}
+.acc {
+  color: var(--logo-accent);
+}
+.l1 {
+  align-items: baseline;
+}
+.l1 .sub {
+  font-size: 0.5em;
+}
+.tile {
+  display: grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 0.34em;
+  background: var(--logo-tile);
+  color: var(--logo-tile-ink);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.mark {
+  width: 1.2em;
+  height: 1.2em;
+  fill: var(--logo-accent);
+}
+.under {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.1em;
+}
+.hand {
+  position: absolute;
+  inset: auto 0 -0.06em 0.02em;
+  width: 97%;
+  height: 0.14em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--logo-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.stage.small .hand,
+.row .hand {
+  stroke-width: 1.5;
+}
+.l5 .sub,
+.l6 .sub,
+.l9 .sub,
+.l2 .sub {
+  margin-top: 0.3em;
+}
+.ridge {
+  width: 100%;
+  height: 0.5em;
+  margin-bottom: -0.04em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--logo-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.l6 {
+  align-items: stretch;
+}
+.tk {
+  width: 1.6em;
+  height: 1.37em;
+  overflow: visible;
+}
+.tk .haben {
+  fill: var(--logo-muted);
+}
+.tk .line {
+  fill: none;
+  stroke: var(--logo-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.tk text {
+  font: 800 22px var(--font-display);
+  fill: var(--logo-accent);
+}
+.caps {
+  padding-top: 0.42em;
+  border-top: 0.03em solid var(--logo-ink);
+  font-size: 0.26em;
+  font-weight: 600;
+  letter-spacing: 0.487em;
+  margin-right: -0.487em;
+  text-transform: uppercase;
+}
+.l8 {
+  gap: 0.14em;
+}
+.brille {
+  width: 1.7em;
+  height: 0.76em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--logo-ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+@media (max-width: 60rem) {
+  .sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stage {
+    font-size: 40px;
+  }
+}
+
+/* Blatt zum ausgearbeiteten Logo */
+.stage > img {
+  width: min(78%, 26rem);
+  height: auto;
+}
+.stage.zeichen {
+  grid-auto-flow: column;
+  align-items: end;
+  justify-content: center;
+  gap: var(--space-lg);
+}
+.stage.zeichen > img {
+  height: auto;
+}
+.stage.zeichen > img:nth-child(1) {
+  width: 160px;
+}
+.stage.zeichen > img:nth-child(2) {
+  width: 48px;
+}
+.stage.zeichen > img:nth-child(3) {
+  width: 24px;
+}
+.stage.farben {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  font-size: var(--text-sm);
+}
+.farbe {
+  display: grid;
+  place-items: end start;
+  place-self: stretch;
+  padding: var(--space-md);
+  color: var(--color-field-ink);
+  font-variant-numeric: tabular-nums;
+}
+.f1 {
+  background: var(--color-field);
+}
+.f2 {
+  background: var(--color-accent);
+}
+.f3 {
+  background: var(--logo-blue-on-field);
+  color: var(--color-ink);
+}
+.f4 {
+  background: var(--color-ink);
+}
