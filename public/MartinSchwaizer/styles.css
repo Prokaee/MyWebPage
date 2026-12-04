@@ -560,6 +560,14 @@ figcaption {
   stroke-width: 2.5;
   stroke-linecap: round;
 }
+/* Unter "Organisiert." liegt die Linie schnurgerade und mit eckigen Enden, unter "Persoenlich." schwingt sie. */
+.strich--gerade {
+  stroke-linecap: butt;
+}
+.wert--persoenlich .strich {
+  bottom: -0.2em;
+  height: 0.26em;
+}
 .js .werte:not(.is-seen) .wert--schnell .wort {
   opacity: 0;
 }
@@ -1066,6 +1074,9 @@ figcaption {
       animation: ziehen linear both;
       animation-timeline: --werte;
       animation-range: contain 63% contain 74%;
+    }
+    .strich--gerade {
+      animation-range: contain 30% contain 40%;
     }
     .wert:nth-child(1) p {
       animation-name: satz-1;
