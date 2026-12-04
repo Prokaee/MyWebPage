@@ -540,13 +540,10 @@ figcaption {
   letter-spacing: -0.04em;
   line-height: 1;
 }
-/* Jedes Wort spielt seine Bedeutung: "Schnell." zischt herein, "Organisiert." rueckt sich gerade,
+/* Jedes Wort spielt seine Bedeutung: "Schnell." zischt herein, "Organisiert." bekommt eine gerade Linie,
    "Persoenlich." bekommt einen Strich wie von Hand. Ohne Bewegung stehen alle drei ruhig da. */
 .wort {
   position: relative;
-  display: inline-block;
-}
-.wort .l {
   display: inline-block;
 }
 .strich {
@@ -1072,11 +1069,6 @@ figcaption {
     .wert:nth-child(3) h2 {
       animation-name: wort-3;
     }
-    .wert--organisiert .l {
-      animation: ordnen linear both;
-      animation-timeline: --werte;
-      animation-range: contain 22% contain 35%;
-    }
     .strich {
       animation: ziehen linear both;
       animation-timeline: --werte;
@@ -1245,11 +1237,6 @@ figcaption {
   100% {
     opacity: 1;
     transform: none;
-  }
-}
-@keyframes ordnen {
-  from {
-    transform: translateY(var(--y)) rotate(var(--r));
   }
 }
 @keyframes ziehen {
