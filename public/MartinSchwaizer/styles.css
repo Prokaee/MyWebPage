@@ -564,9 +564,14 @@ figcaption {
 .strich--gerade {
   stroke-linecap: butt;
 }
-.wert--persoenlich .strich {
+.strich--gerade {
   bottom: -0.2em;
-  height: 0.26em;
+  stroke-width: 4;
+}
+.wert--persoenlich .strich {
+  bottom: -0.42em;
+  height: 0.46em;
+  stroke-width: 4;
 }
 .js .werte:not(.is-seen) .wert--schnell .wort {
   opacity: 0;
@@ -1024,7 +1029,7 @@ figcaption {
   /* Die Strecke mit den drei Worten: der Abschnitt bleibt stehen, die Worte wechseln. Nur wo Platz ist. */
   @media (prefers-reduced-motion: no-preference) and (min-width: 60rem) {
     .werte {
-      --wert-size: min(calc(var(--stage) * 0.092), 15dvh);
+      --wert-size: min(calc(var(--stage) * 0.088), 13dvh);
       min-height: 330dvh;
       padding-block: 0;
       view-timeline: --werte block;
@@ -1039,6 +1044,8 @@ figcaption {
     }
     .werte-words {
       gap: 0;
+      row-gap: 0.28em;
+      font-size: var(--wert-size);
     }
     .wert {
       display: contents;
@@ -1051,7 +1058,7 @@ figcaption {
     .wert p {
       grid-area: 4 / 1;
       align-self: start;
-      margin-top: var(--space-xl);
+      margin-top: var(--space-lg);
       animation: linear both;
       animation-timeline: --werte;
       animation-range: contain 0% contain 100%;
