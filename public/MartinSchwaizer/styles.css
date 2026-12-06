@@ -885,7 +885,7 @@ figcaption {
 .big-tel {
   display: block;
   margin-left: -0.03em;
-  font: 800 clamp(2.75rem, calc(var(--stage) / 6.45), 13rem) / 0.95 var(--font-display);
+  font: 800 clamp(2.5rem, calc(var(--stage) / 7), 13rem) / 0.95 var(--font-display);
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
